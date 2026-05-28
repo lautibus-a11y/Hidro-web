@@ -326,7 +326,7 @@ export default function App() {
     if (typeof window === 'undefined') return false;
     const stored = window.localStorage.getItem('theme');
     if (stored) return stored === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return false; // Por defecto modo claro (el modo oscuro es opcional)
   });
   const heroVideoRefs = useRef([]);
   
@@ -481,6 +481,22 @@ export default function App() {
               borderRadius: 9999,
               opacity: 0.85,
             }} />
+          </div>
+
+          {/* Copyright overlay in cinematic reveal */}
+          <div style={{
+            position: 'absolute',
+            bottom: '24px',
+            fontSize: '10px',
+            letterSpacing: '0.15em',
+            color: 'rgba(8,145,178,0.6)',
+            fontFamily: "'Inter', sans-serif",
+            textTransform: 'uppercase',
+            textAlign: 'center',
+            transition: 'opacity 0.7s ease',
+            opacity: introPhase === 'enter' ? 0 : 0.85,
+          }}>
+            &copy; Desarrollado por BroadcastWeb
           </div>
         </div>
       )}
@@ -1726,7 +1742,9 @@ export default function App() {
 
           <div className="border-t border-neutral-900 pt-8 flex flex-col sm:flex-row items-center justify-between text-[10px] text-neutral-600 font-mono gap-4">
             <span>&copy; {new Date().getFullYear()} HYDROA Hydroarchitecture. Todos los derechos reservados.</span>
-            <div className="flex space-x-4">
+            <div className="flex flex-wrap justify-center sm:justify-end gap-x-4 gap-y-2">
+              <span>&copy; Desarrollado por BroadcastWeb</span>
+              <span>&bull;</span>
               <span>Construido con React & Tailwind CSS</span>
               <span>&bull;</span>
               <span>Ingeniería Ecológica Certificada</span>
